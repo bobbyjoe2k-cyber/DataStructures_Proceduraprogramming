@@ -1,0 +1,61 @@
+
+
+<!-- Problem 1
+Given two sets of elements, find the sum of all distinct elements from the set. In other words, find the sum of all elements which are present in either of the given set.
+Example:
+Set 1 : [3, 1, 7, 9], Set 2: [2, 4, 1, 9, 3]
+Output: 13 (distinct elements 4, 7, 2 )
+Give a solutions to this problem, using arrays // -->
+
+Algorithm SumOfDistinctElements(A[1..n1], B[1..n2])
+    sum ← 0
+
+    // Check elements of A not in B
+    for i ← 1 to n1 do
+        found ← false
+        for j ← 1 to n2 do
+            if A[i] = B[j] then
+                found ← true
+                break
+        end for
+        if found = false then
+            sum ← sum + A[i]
+        end if
+    end for
+
+    // Check elements of B not in A
+    for i ← 1 to n2 do
+        found ← false
+        for j ← 1 to n1 do
+            if B[i] = A[j] then
+                found ← true
+                break
+        end for
+        if found = false then
+            sum ← sum + B[i]
+        end if
+    end for
+
+    print "Sum of distinct elements = ", sum
+End Algorithm
+
+<!-- Algorithm (Step-by-Step):
+
+Input: Two arrays A and B, of sizes n1 and n2.
+Initialize: sum = 0
+For each element in array A:
+Check if it exists in array B.
+If not found, add it to sum.
+For each element in array B:
+Check if it exists in array A.
+If not found, add it to sum.
+Output the sum. -->
+
+<!-- Compare each element of set one with the second set and if element is not present then add that element to sum -->
+Set1 = [3, 1, 7, 9]
+Set2 = [2, 4, 1, 9, 3]
+
+<!-- Then do the vice versa to add elements from the second set. -->
+ 
+→ Distinct elements only in one set = [7, 2, 4]
+→ Output = 13

@@ -1,0 +1,51 @@
+<!-- Write a procedure dot_product that calculates the dot (scalar) product of two vectors, then use it to check if vectors are orthogonal (dot product = 0).
+Dot Product Formula:
+If
+v1 = [x₁, x₂, …, xₙ] and
+v2 = [y₁, y₂, …, yₙ],
+then
+dot_product = Σ (xᵢ × yᵢ) for i = 1 to n. -->
+
+<!-- Write a procedure, called dot_product which calculates in the variable ps, the dot(scalar) product of v1 and v2 (v1 and v2 are vectors of IR) -->
+
+Procedure dot_product(v1[1..n], v2[1..n], n, ps)
+    ps ← 0
+    for i ← 1 to n do
+        ps ← ps + v1[i] * v2[i]
+    end for
+End Procedure
+
+<!-- Write an algorithm which determines, for n pairs of given vectors, whether two vectors of given IR are orthogonal, by calling the procedure defined in the previous question. The dot product of two orthogonal vectors is zero. -->
+
+Algorithm CheckOrthogonalVectors
+    Input number of vector pairs: m
+    for k ← 1 to m do
+        Input size of vectors: n
+        Input v1[1..n], v2[1..n]
+
+        call dot_product(v1, v2, n, ps)
+
+        if ps = 0 then
+            print "Vectors ", k, " are orthogonal."
+        else
+            print "Vectors ", k, " are not orthogonal."
+        end if
+    end for
+End Algorithm
+
+<!-- Modify the previous algorithm if you use a dot_product function instead of a procedure. -->
+ Algorithm CheckOrthogonalVectors_Function
+    Input m
+    for k ← 1 to m do
+        Input n
+        Input v1[1..n], v2[1..n]
+
+        ps ← dot_product(v1, v2, n)
+
+        if ps = 0 then
+            print "Vectors ", k, " are orthogonal."
+        else
+            print "Vectors ", k, " are not orthogonal."
+        end if
+    end for
+End Algorithm
